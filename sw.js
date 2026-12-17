@@ -1,5 +1,5 @@
-// Service worker: dùng được khi mất mạng. mxrt98ey được build.js thay để làm mới bộ nhớ đệm mỗi lần dựng.
-const CACHE = 'lichkm-mxrt98ey';
+// Service worker: dùng được khi mất mạng. mxrta6wy được build.js thay để làm mới bộ nhớ đệm mỗi lần dựng.
+const CACHE = 'lichkm-mxrta6wy';
 const SHELL = ['./', 'index.html', 'lich.js', 'kinhdich.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(
