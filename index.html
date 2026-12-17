@@ -14,7 +14,7 @@ h1{font-size:1.4rem} .card{border:1px solid #ddd;border-radius:10px;padding:12px
 .tot{border-left:6px solid #2e9e4f} .xau{border-left:6px solid #c0392b}
 table{width:100%;border-collapse:collapse} td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
 td:first-child{white-space:nowrap}
-input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-box} small{color:#666}
+input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-box} small{color:#555} label{font-size:.9rem;color:#333} p a{display:inline-block;padding:8px 4px}
 </style>
 <link rel="canonical" href="https://mdahahung-d.github.io/lich-xuat-hanh/">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Xem ngày giờ xuất hành - Khổng Minh, Lý Thuần Phong, Kinh Dịch"><meta property="og:description" content="Tra ngày giờ xuất hành và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.">
@@ -22,11 +22,11 @@ input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-bo
 </head>
 <body>
 <h1>Xem ngày giờ xuất hành</h1>
-<p><input type="date" id="d"> <button id="today">Hôm nay</button></p>
+<p><label for="d">Chọn ngày dương lịch</label><br><input type="date" id="d" min="1900-01-01" max="2100-12-31"> <button id="today">Hôm nay</button></p>
 <div id="out"></div>
 <p><a href="xuat-hanh/">Xem lịch xuất hành từng ngày &rarr;</a></p>
 <h2 style="font-size:1.1rem">Gieo quẻ Kinh Dịch (3 đồng xu)</h2>
-<p><input id="cau" placeholder="Điều muốn hỏi (không bắt buộc)" size="30"> <button id="gieo">Gieo quẻ</button></p>
+<p><label for="cau">Điều muốn hỏi (không bắt buộc)</label><br><input id="cau" placeholder="Ví dụ: có nên đi xa không?" size="30"> <button id="gieo">Gieo quẻ</button></p>
 <div id="que"></div>
 
 <p><small>Chỉ mang tính tham khảo văn hóa dân gian, không phải lời khuyên khoa học hay y tế/tài chính. Âm lịch tính theo múi giờ Việt Nam (UTC+7). Mỗi trang web có thể dùng cách tính hơi khác nhau (nhất là thứ tự các giờ Lý Thuần Phong); trang này theo cách phổ biến trong sách Việt: Đại An, Tốc Hỷ, Lưu Niên, Xích Khẩu, Tiểu Cát, Tuyệt Lộ.</small></p>
@@ -38,8 +38,8 @@ const GIO = ['23–01','01–03','03–05','05–07','07–09','09–11','11–1
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) { $('out').textContent = 'Ngày không hợp lệ.'; return; }
-  const [y, mo, da] = [+m[1], +m[2], +m[3]];
+  const [y, mo, da] = m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+  if (!m || !ngayHopLe(y, mo, da)) { $('out').textContent = 'Ngày không hợp lệ hoặc ngoài khoảng 1900-2100. Hãy chọn một ngày dương lịch có thật.'; document.title = 'Xem ngày giờ xuất hành'; return; }
   const L = solarToLunar(da, mo, y), K = khongMinh(L.day, L.month);
   let h = `<div class="card"><b>${da}/${mo}/${y}</b> dương = ngày <b>${L.day}/${L.month}${L.leap ? ' (nhuận)' : ''}/${L.year}</b> âm lịch</div>`;
   h += `<div class="card ${K.tot ? 'tot' : 'xau'}"><b>Khổng Minh: ngày ${esc(K.ten)} (${K.tot ? 'Tốt' : 'Xấu'})</b><br>${esc(K.y)}</div>`;

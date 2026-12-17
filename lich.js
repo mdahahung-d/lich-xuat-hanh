@@ -46,6 +46,12 @@ function leapOffset(a11) {
   do { last = arc; i++; arc = sunSector(newMoonDay(k + i)); } while (arc !== last && i < 14);
   return i - 1;
 }
+// Ngày dương có thật và nằm trong khoảng thuật toán đáng tin (1900-2100)?
+function ngayHopLe(y, mo, da) {
+  if (!(y >= 1900 && y <= 2100)) return false;
+  const d = new Date(Date.UTC(y, mo - 1, da));
+  return d.getUTCFullYear() === y && d.getUTCMonth() === mo - 1 && d.getUTCDate() === da;
+}
 // -> {day, month, year, leap}
 function solarToLunar(dd, mm, yy) {
   const dayNumber = jdFromDate(dd, mm, yy);
@@ -76,7 +82,7 @@ function khongMinh(lunarDay, lunarMonth) {
   return { ten, tot: !!tot, y };
 }
 
-const LTP = [['Tuyệt Lộ', 0, 'Cầu tài không lợi, hay trái ý, ra đi dễ gặp hạn.'], ['Đại An', 1, 'Mọi việc đều tốt, cầu tài nên đi hướng Tây hoặc Nam.'], ['Tốc Hỉ', 1, 'Có niềm vui, cầu tài đi hướng Nam, người đi xa có tin về.'], ['Lưu Niên', 0, 'Mưu sự khó thành, cầu tài mờ mịt, kiện cáo nên hoãn.'], ['Xích Khẩu', 0, 'Hay cãi cọ, nên hoãn việc ra đi.'], ['Tiểu Cát', 1, 'Rất tốt, đi đường gặp may, buôn bán có lợi.']];
+const LTP = [['Tuyệt Lộ', 0, 'Cầu tài không lợi, hay trái ý, ra đi dễ gặp hạn.'], ['Đại An', 1, 'Mọi việc đều tốt, cầu tài nên đi hướng Tây hoặc Nam.'], ['Tốc Hỷ', 1, 'Có niềm vui, cầu tài đi hướng Nam, người đi xa có tin về.'], ['Lưu Niên', 0, 'Mưu sự khó thành, cầu tài mờ mịt, kiện cáo nên hoãn.'], ['Xích Khẩu', 0, 'Hay cãi cọ, nên hoãn việc ra đi.'], ['Tiểu Cát', 1, 'Rất tốt, đi đường gặp may, buôn bán có lợi.']];
 const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 // chi: 0=Tý..11=Hợi; khắc định đi = chi%6+1
 function lyThuanPhong(lunarDay, lunarMonth, chi) {
@@ -84,4 +90,4 @@ function lyThuanPhong(lunarDay, lunarMonth, chi) {
   return { gio: CHI[chi], ten, tot: !!tot, y };
 }
 
-if (typeof module !== 'undefined') module.exports = { solarToLunar, khongMinh, lyThuanPhong, CHI };
+if (typeof module !== 'undefined') module.exports = { solarToLunar, ngayHopLe, khongMinh, lyThuanPhong, CHI };
