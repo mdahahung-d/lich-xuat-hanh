@@ -7,6 +7,9 @@
 <meta name="description" content="Tra ngày xuất hành theo lịch Khổng Minh và giờ xuất hành theo Lý Thuần Phong cho bất kỳ ngày nào. Miễn phí.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8b2e2e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xuất hành KM">
 <link rel="icon" href="icon-192.png">
 <style>
 body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#222}
@@ -22,6 +25,8 @@ input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-bo
 </head>
 <body>
 <h1>Xem ngày giờ xuất hành KM</h1>
+<p id="cai" hidden><button id="caiBtn" type="button">📲 Cài ra màn hình chính</button></p>
+<dialog id="caiIos"><p><b>Cài trên iPhone/iPad</b></p><ol><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b>.</li></ol><p><button type="button" id="caiDong">Đã hiểu</button></p></dialog>
 <p><label for="d">Chọn ngày dương lịch</label><br><input type="date" id="d" min="1900-01-01" max="2100-12-31"> <button id="today">Hôm nay</button></p>
 <div id="out"></div>
 <p><a href="xuat-hanh/">Xem lịch xuất hành từng ngày &rarr;</a></p>
@@ -69,6 +74,21 @@ $('gieo').onclick = () => {
 $('d').onchange =() => $('d').value && go($('d').value);
 $('today').onclick = () => go(todayIso());
 go(new URLSearchParams(location.search).get('d') || todayIso());
+</script>
+<script>
+(function () {
+  var box = document.getElementById('cai'), btn = document.getElementById('caiBtn'), dlg = document.getElementById('caiIos'), ev = null;
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return; // đã cài rồi
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; box.hidden = false; });
+  addEventListener('appinstalled', function () { box.hidden = true; });
+  if (ios) box.hidden = false; // iOS không có hộp cài tự động, chỉ hướng dẫn
+  btn.onclick = function () {
+    if (ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; box.hidden = true; }); }
+    else if (dlg.showModal) dlg.showModal();
+  };
+  document.getElementById('caiDong').onclick = function () { dlg.close(); };
+})();
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
