@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xem ngày giờ xuất hành - Khổng Minh & Lý Thuần Phong</title>
+<meta name="description" content="Tra ngày xuất hành theo lịch Khổng Minh và giờ xuất hành theo Lý Thuần Phong cho bất kỳ ngày nào. Miễn phí.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8b2e2e">
+<link rel="icon" href="icon-192.png">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;color:#222}
+h1{font-size:1.4rem} .card{border:1px solid #ddd;border-radius:10px;padding:12px;margin:12px 0}
+.tot{border-left:6px solid #2e9e4f} .xau{border-left:6px solid #c0392b}
+table{width:100%;border-collapse:collapse} td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
+td:first-child{white-space:nowrap}
+input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-box} small{color:#666}
+</style>
+<link rel="canonical" href="https://mdahahung-d.github.io/lich-xuat-hanh/">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Xem ngày giờ xuất hành - Khổng Minh, Lý Thuần Phong, Kinh Dịch"><meta property="og:description" content="Tra ngày giờ xuất hành và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Xem ngày giờ xuất hành - Khổng Minh, Lý Thuần Phong, Kinh Dịch","description":"Tra ngày xuất hành theo lịch Khổng Minh, giờ xuất hành theo Lý Thuần Phong và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"url":"https://mdahahung-d.github.io/lich-xuat-hanh/"}</script>
+</head>
+<body>
+<h1>Xem ngày giờ xuất hành</h1>
+<p><input type="date" id="d"> <button id="today">Hôm nay</button></p>
+<div id="out"></div>
+<p><a href="xuat-hanh/">Xem lịch xuất hành từng ngày &rarr;</a></p>
+<h2 style="font-size:1.1rem">Gieo quẻ Kinh Dịch (3 đồng xu)</h2>
+<p><input id="cau" placeholder="Điều muốn hỏi (không bắt buộc)" size="30"> <button id="gieo">Gieo quẻ</button></p>
+<div id="que"></div>
+
+<p><small>Chỉ mang tính tham khảo văn hóa dân gian, không phải lời khuyên khoa học hay y tế/tài chính. Âm lịch tính theo múi giờ Việt Nam (UTC+7). Mỗi trang web có thể dùng cách tính hơi khác nhau (nhất là thứ tự các giờ Lý Thuần Phong); trang này theo cách phổ biến trong sách Việt: Đại An, Tốc Hỷ, Lưu Niên, Xích Khẩu, Tiểu Cát, Tuyệt Lộ.</small></p>
+<script src="lich.js"></script>
+<script src="kinhdich.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const GIO = ['23–01','01–03','03–05','05–07','07–09','09–11','11–13','13–15','15–17','17–19','19–21','21–23'];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) { $('out').textContent = 'Ngày không hợp lệ.'; return; }
+  const [y, mo, da] = [+m[1], +m[2], +m[3]];
+  const L = solarToLunar(da, mo, y), K = khongMinh(L.day, L.month);
+  let h = `<div class="card"><b>${da}/${mo}/${y}</b> dương = ngày <b>${L.day}/${L.month}${L.leap ? ' (nhuận)' : ''}/${L.year}</b> âm lịch</div>`;
+  h += `<div class="card ${K.tot ? 'tot' : 'xau'}"><b>Khổng Minh: ngày ${esc(K.ten)} (${K.tot ? 'Tốt' : 'Xấu'})</b><br>${esc(K.y)}</div>`;
+  h += '<h2 style="font-size:1.1rem">Giờ xuất hành (Lý Thuần Phong)</h2><table>';
+  for (let c = 0; c < 12; c++) {
+    const r = lyThuanPhong(L.day, L.month, c);
+    h += `<tr><td>${esc(r.gio)}<br><small>${GIO[c]}h</small></td><td class="${r.tot ? 'tot' : 'xau'}"><b>${esc(r.ten)}</b> – ${r.tot ? 'Tốt' : 'Xấu'}<br><small>${esc(r.y)}</small></td></tr>`;
+  }
+  $('out').innerHTML = h + '</table>';
+  document.title = `Xuất hành ${da}/${mo}/${y} - ngày ${K.ten} (${K.tot ? 'tốt' : 'xấu'})`;
+}
+const pad = (n) => String(n).padStart(2, '0');
+function go(iso) { $('d').value = iso; history.replaceState(null, '', '?d=' + iso); render(iso); }
+function todayIso() { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; }
+const coin = () => crypto.getRandomValues(new Uint8Array(1))[0] & 1;
+const hexHtml = (n) => `<b>Quẻ ${n}: ${esc(HEX[n - 1][0])} <span lang="zh">(${esc(HAN[n - 1][0])})</span></b><br>${esc(HEX[n - 1][1])}<br><small lang="zh">Thoán từ: ${esc(HAN[n - 1][1])}</small>`;
+$('gieo').onclick = () => {
+  const g = gieoQue(coin);
+  // vẽ từ hào trên (6) xuống hào dưới (1)
+  const rows = [5, 4, 3, 2, 1, 0].map((i) => `<div style="font-family:monospace;font-size:1.1rem">Hào ${i + 1}: ${g.base[i] ? '━━━━━' : '━━ ━━'}${g.changing[i] ? ' ○ động' : ''}</div>`).join('');
+  const q = $('cau').value.trim();
+  $('que').innerHTML = `<div class="card">${q ? `<small>Hỏi: ${esc(q)}</small><br>` : ''}${rows}</div>`
+    + `<div class="card">${hexHtml(g.n1)}</div>`
+    + (g.hasChange ? `<div class="card"><small>Có hào động, quẻ biến:</small><br>${hexHtml(g.n2)}</div>` : '')
+    + '<p><small>Lời giải ngắn chỉ mang tính tham khảo, không thay cho các bản dịch và chú giải đầy đủ. Thoán từ là nguyên văn Chu Dịch (phạm vi công cộng); lời giải tiếng Việt do tác giả tự viết.</small></p>';
+};
+$('d').onchange =() => $('d').value && go($('d').value);
+$('today').onclick = () => go(todayIso());
+go(new URLSearchParams(location.search).get('d') || todayIso());
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
