@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xem ngày giờ xuất hành - Khổng Minh & Lý Thuần Phong</title>
+<title>Xem ngày giờ xuất hành KM - Khổng Minh & Lý Thuần Phong</title>
 <meta name="description" content="Tra ngày xuất hành theo lịch Khổng Minh và giờ xuất hành theo Lý Thuần Phong cho bất kỳ ngày nào. Miễn phí.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8b2e2e">
@@ -17,11 +17,11 @@ td:first-child{white-space:nowrap}
 input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-box} small{color:#555} label{font-size:.9rem;color:#333} p a{display:inline-block;padding:8px 4px}
 </style>
 <link rel="canonical" href="https://mdahahung-d.github.io/lich-xuat-hanh/">
-<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Xem ngày giờ xuất hành - Khổng Minh, Lý Thuần Phong, Kinh Dịch"><meta property="og:description" content="Tra ngày giờ xuất hành và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Xem ngày giờ xuất hành - Khổng Minh, Lý Thuần Phong, Kinh Dịch","description":"Tra ngày xuất hành theo lịch Khổng Minh, giờ xuất hành theo Lý Thuần Phong và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"url":"https://mdahahung-d.github.io/lich-xuat-hanh/"}</script>
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:title" content="Xem ngày giờ xuất hành KM - Khổng Minh, Lý Thuần Phong, Kinh Dịch"><meta property="og:description" content="Tra ngày giờ xuất hành và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Xem ngày giờ xuất hành KM - Khổng Minh, Lý Thuần Phong, Kinh Dịch","description":"Tra ngày xuất hành theo lịch Khổng Minh, giờ xuất hành theo Lý Thuần Phong và gieo quẻ Kinh Dịch. Miễn phí, dùng được khi mất mạng.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"url":"https://mdahahung-d.github.io/lich-xuat-hanh/"}</script>
 </head>
 <body>
-<h1>Xem ngày giờ xuất hành</h1>
+<h1>Xem ngày giờ xuất hành KM</h1>
 <p><label for="d">Chọn ngày dương lịch</label><br><input type="date" id="d" min="1900-01-01" max="2100-12-31"> <button id="today">Hôm nay</button></p>
 <div id="out"></div>
 <p><a href="xuat-hanh/">Xem lịch xuất hành từng ngày &rarr;</a></p>
@@ -39,7 +39,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;',
 function render(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   const [y, mo, da] = m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
-  if (!m || !ngayHopLe(y, mo, da)) { $('out').textContent = 'Ngày không hợp lệ hoặc ngoài khoảng 1900-2100. Hãy chọn một ngày dương lịch có thật.'; document.title = 'Xem ngày giờ xuất hành'; return; }
+  if (!m || !ngayHopLe(y, mo, da)) { $('out').textContent = 'Ngày không hợp lệ hoặc ngoài khoảng 1900-2100. Hãy chọn một ngày dương lịch có thật.'; document.title = 'Xem ngày giờ xuất hành KM'; return; }
   const L = solarToLunar(da, mo, y), K = khongMinh(L.day, L.month);
   let h = `<div class="card"><b>${da}/${mo}/${y}</b> dương = ngày <b>${L.day}/${L.month}${L.leap ? ' (nhuận)' : ''}/${L.year}</b> âm lịch</div>`;
   h += `<div class="card ${K.tot ? 'tot' : 'xau'}"><b>Khổng Minh: ngày ${esc(K.ten)} (${K.tot ? 'Tốt' : 'Xấu'})</b><br>${esc(K.y)}</div>`;
