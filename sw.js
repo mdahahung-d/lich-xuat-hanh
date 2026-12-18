@@ -1,5 +1,5 @@
-// Service worker: dùng được khi mất mạng. mxsfed60 được build.js thay để làm mới bộ nhớ đệm mỗi lần dựng.
-const CACHE = 'lichkm-mxsfed60';
+// Service worker: dùng được khi mất mạng. mxsfg1uu được build.js thay để làm mới bộ nhớ đệm mỗi lần dựng.
+const CACHE = 'lichkm-mxsfg1uu';
 const SHELL = ['./', 'index.html', 'lich.js', 'kinhdich.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 // Phản hồi đã bị chuyển hướng (vd Cloudflare /index.html -> /) không dùng được cho trang điều hướng (ERR_FAILED): bọc lại thành phản hồi thường.
 const clean = (r) => (r && r.redirected ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers }) : r);

@@ -2,7 +2,7 @@
  "name": "Xem ngày giờ xuất hành KM - Khổng Minh, Lý Thuần Phong, Kinh Dịch",
  "short_name": "Xuất hành KM",
  "lang": "vi",
- "start_url": "./index.html",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#8b2e2e",
