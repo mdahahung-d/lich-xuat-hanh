@@ -25,8 +25,8 @@ input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-bo
 </head>
 <body>
 <h1>Xem ngày giờ xuất hành KM</h1>
-<p id="cai" hidden><button id="caiBtn" type="button">📲 Cài ra màn hình chính</button></p>
-<dialog id="caiIos"><p><b>Cài trên iPhone/iPad</b></p><ol><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b>.</li></ol><p><button type="button" id="caiDong">Đã hiểu</button></p></dialog>
+<p id="cai"><button id="caiBtn" type="button">📲 Cài ra màn hình chính</button></p>
+<dialog id="caiIos"><div id="caiI"><p><b>Cài trên iPhone/iPad</b></p><ol><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b>.</li></ol></div><div id="caiA"><p><b>Cài trên Android / máy tính</b></p><ol><li>Mở trang này bằng <b>Chrome</b> (không mở trong Zalo, Facebook).</li><li>Bấm menu <b>⋮</b> (góc trên bên phải).</li><li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li></ol><p><small>Nếu không thấy mục này, có thể máy đã cài rồi: tìm biểu tượng "Xem ngày giờ xuất hành KM" trong danh sách ứng dụng.</small></p></div><p><button type="button" id="caiDong">Đã hiểu</button></p></dialog>
 <p><label for="d">Chọn ngày dương lịch</label><br><input type="date" id="d" min="1900-01-01" max="2100-12-31"> <button id="today">Hôm nay</button></p>
 <div id="out"></div>
 <p><a href="xuat-hanh/">Xem lịch xuất hành từng ngày &rarr;</a></p>
@@ -90,11 +90,12 @@ go(new URLSearchParams(location.search).get('d') || todayIso());
   var box = document.getElementById('cai'), btn = document.getElementById('caiBtn'), dlg = document.getElementById('caiIos'), ev = null;
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return; // đã cài rồi
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; box.hidden = false; });
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; });
   addEventListener('appinstalled', function () { box.hidden = true; });
-  if (ios) box.hidden = false; // iOS không có hộp cài tự động, chỉ hướng dẫn
+  document.getElementById('caiI').hidden = !ios; document.getElementById('caiA').hidden = ios;
+  // Nút luôn hiện: có hộp cài tự động thì dùng, không thì mở hướng dẫn (iOS, đã cài/đã hủy trước đó, trình duyệt khác)
   btn.onclick = function () {
-    if (ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; box.hidden = true; }); }
+    if (ev) { var p = ev; ev = null; p.prompt(); }
     else if (dlg.showModal) dlg.showModal();
   };
   document.getElementById('caiDong').onclick = function () { dlg.close(); };
