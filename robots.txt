@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://mdahahung-d.github.io/lich-xuat-hanh/sitemap.xml
+Sitemap: https://lich-xuat-hanh.pages.dev/sitemap.xml
