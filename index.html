@@ -40,10 +40,10 @@ input,button{font:inherit;padding:10px 14px;min-height:44px;box-sizing:border-bo
 <button type="button" class="x" aria-label="Đóng" style="position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid #999;background:#fff;font-size:20px">×</button>
 <div style="font-size:32px">☕</div><h2 style="font-size:1.2rem;color:#6b1f2a;margin:4px 0 8px">Mời tác giả ly cà phê</h2>
 <p style="margin:0 0 8px">Trang này miễn phí. Nếu thấy hữu ích, bạn có thể mời tác giả một ly cà phê để có thêm kinh phí duy trì. Không bắt buộc.</p>
-<p style="margin:8px 0 4px"><b>Quét mã để ủng hộ</b></p><img src="cafe-qr.png" alt="Mã QR mời cà phê" width="240" style="max-width:100%;border:1px solid #e5dcc8;border-radius:12px;padding:6px;background:#fff">
+<p style="margin:8px 0 4px"><b>Quét mã để ủng hộ</b></p><img data-src="cafe-qr.png" alt="Mã QR mời cà phê" width="240" style="max-width:100%;border:1px solid #e5dcc8;border-radius:12px;padding:6px;background:#fff">
 
 <p style="color:#666;margin:8px 0 0"><small>Xin chân thành cảm ơn tấm lòng của bạn!</small></p></dialog>
-<script>(function(){var d=document.getElementById('cafe'),b=document.getElementById('cafeBtn');if(!d||!d.showModal){b.hidden=true;return}b.onclick=function(){d.showModal()};d.querySelector('.x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})})()</script>
+<script>(function(){var d=document.getElementById('cafe'),b=document.getElementById('cafeBtn');if(!d||!d.showModal){b.hidden=true;return}b.onclick=function(){var i=d.querySelector('img[data-src]');if(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')}d.showModal()};d.querySelector('.x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})})()</script>
 <p><small>Chỉ mang tính tham khảo văn hóa dân gian, không phải lời khuyên khoa học hay y tế/tài chính. Âm lịch tính theo múi giờ Việt Nam (UTC+7). Mỗi trang web có thể dùng cách tính hơi khác nhau (nhất là thứ tự các giờ Lý Thuần Phong); trang này theo cách phổ biến trong sách Việt: Đại An, Tốc Hỷ, Lưu Niên, Xích Khẩu, Tiểu Cát, Tuyệt Lộ.</small></p>
 <script src="lich.js"></script>
 <script src="kinhdich.js"></script>
@@ -81,7 +81,8 @@ $('gieo').onclick = () => {
     + (g.hasChange ? `<div class="card"><small>Có hào động, quẻ biến:</small><br>${hexHtml(g.n2)}</div>` : '')
     + '<p><small>Lời giải ngắn chỉ mang tính tham khảo, không thay cho các bản dịch và chú giải đầy đủ. Thoán từ là nguyên văn Chu Dịch (phạm vi công cộng); lời giải tiếng Việt do tác giả tự viết.</small></p>';
 };
-$('d').onchange =() => $('d').value && go($('d').value);
+function clr() { history.replaceState(null, '', location.pathname); $('out').innerHTML = '<p>Hãy chọn một ngày dương lịch.</p>'; document.title = 'Xem ngày giờ xuất hành KM'; }
+$('d').onchange = $('d').oninput = () => ($('d').value ? go($('d').value) : clr());
 $('today').onclick = () => go(todayIso());
 go(new URLSearchParams(location.search).get('d') || todayIso());
 </script>
